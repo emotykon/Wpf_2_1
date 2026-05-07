@@ -1,0 +1,56 @@
+﻿<Window x:Class="wpf_lab2_1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:wpf_lab2_1"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800" ResizeMode="CanMinimize">
+    <DockPanel>
+        <Grid DockPanel.Dock="Top">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="8*"/>
+            <RowDefinition Height="2*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="75*"/>
+            <ColumnDefinition Width="25*"/>
+        </Grid.ColumnDefinitions>
+
+            <Menu>
+                <MenuItem Header="_Plik">
+                    <MenuItem Header="_Nowy" Command="{Binding NewCommand}" />
+                    <MenuItem Header="_Otwórz" Click="Open_Click" />
+                    <Separator></Separator>
+                    <MenuItem Header="Save" Click="Save_Click"/>
+                </MenuItem>
+                <MenuItem Header="_Exit" InputGestureText="Ctrl+E" Click="Exit_Click"/>
+
+            </Menu>
+            <Canvas Name="myCanvas" Background="LightGray">
+                <Ellipse Fill="Red" Width="50" Height="50" 
+             Canvas.Left="50" Canvas.Top="80" />
+
+                <Rectangle Fill="Blue" Width="100" Height="40" 
+               Canvas.Left="200" Canvas.Top="20" />
+            </Canvas>
+            <DataGrid Grid.Column="1" Grid.Row="0" ItemsSource="{Binding Items}" AutoGenerateColumns="False" CanUserAddRows="True" >
+                <DataGrid.Columns>
+                <DataGridTextColumn Header="n1" Binding="{Binding number1}" Width="*" />
+                <DataGridTextColumn Header="n2" Binding="{Binding number2}" Width="*" />
+                <DataGridTextColumn Header="t1" Binding="{Binding text1}" Width="2*" />
+                    <DataGridTextColumn Width="4*" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <StackPanel Grid.Row="1">
+                <ProgressBar Name="myBar" Value="0" Height="30" Margin="10"/>
+                <Button Content="Dodaj 10%" Click="Button_Click" />
+            </StackPanel>
+            <DockPanel Grid.Column="1" Grid.Row="1"  >
+                <Button  Content="reset" Click="Bar_Click" Width="100" Height="40"/>
+                <Button  Content="dot" Click="DrawSomething_Click" Width="100" Height="40"/>
+            </DockPanel>
+            
+        </Grid>
+    </DockPanel>
+</Window>
